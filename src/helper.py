@@ -40,31 +40,7 @@ def gasf(x):
     return G
 
 """Code For Preprocessing"""
-def split_replicates(t, y):
-    train_idx, test_idx = [], []
-
-    for time in np.unique(t):
-        idx_time = np.where(t == time)[0]
-
-        # Unique MC values, preserving original order
-        mc_unique = pd.unique(y[idx_time])
-
-        if len(mc_unique) >= 3:
-            mc_train, mc_test = mc_unique[:2], mc_unique[2]
-        elif len(mc_unique) == 2:
-            mc_train, mc_test = mc_unique[:1], mc_unique[1]
-        else:
-            mc_train, mc_test = mc_unique, None
-
-        # Keep all scans belonging to the same physical replicate together
-        for mc in mc_train:
-            train_idx.extend(idx_time[y[idx_time] == mc])
-
-        if mc_test is not None:
-            test_idx.extend(idx_time[y[idx_time] == mc_test])
-
-    return np.array(train_idx), np.array(test_idx)
-
+# source: https://github.com/FuSiry/OpenSA/blob/main/OpenSA/Preprocessing/Preprocessing.py
 def znorm(X):
     meanX = np.mean(X,axis=0)
     sdX = np.std(X, axis=0, ddof=1)
