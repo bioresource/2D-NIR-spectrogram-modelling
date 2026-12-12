@@ -109,57 +109,6 @@ The principal Python packages and their versions are listed below.
 The software dependency versions are also provided in
 [requirements.txt](requirements.txt).
 
-## Installation
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/bioresource/2D-NIR-spectrogram-modelling.git
-cd 2D-NIR-spectrogram-modelling
-```
-
-### 2. Create a virtual environment
-
-Python 3.12 is recommended to reproduce the original computational environment.
-
-```bash
-python -m venv .venv
-```
-
-Activate the virtual environment on Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-Alternatively, on macOS or Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install the required dependencies
-
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-### 4. Install Jupyter Notebook
-
-```bash
-python -m pip install notebook ipykernel
-```
-
-### 5. Launch Jupyter Notebook
-
-```bash
-jupyter notebook
-```
-
-Alternatively, the notebooks can be opened directly using Visual Studio Code with the Python and Jupyter extensions installed.
-
-
 ## Contact and Support
 
 For questions regarding the computational procedures, model implementations, or reproducibility of the analyses, please open an issue in this repository.
