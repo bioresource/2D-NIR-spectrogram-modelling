@@ -24,136 +24,6 @@ This repository is intended to facilitate methodological transparency, computati
 - Compare conventional chemometric, machine-learning, and deep-learning approaches.
 - Investigate model interpretability using SHapley Additive exPlanations (SHAP).
 
-## Computational Workflow
-
-```mermaid
-flowchart TD
-    A[NIR absorbance spectra] --> B[Spectral binning]
-    B --> C[Spectral preprocessing]
-    C --> D[One-dimensional spectra]
-    C --> E[Two-dimensional representations]
-    D --> F[PLS, SVR, MLP and 1D-CNN]
-    E --> G[Recurrence plot]
-    E --> H[Gramian angular summation field]
-    G --> I[2D-CNN, AlexNet and ResNet50]
-    H --> I
-    F --> J[Prediction performance evaluation]
-    I --> J
-    J --> K[Model interpretation using SHAP]
-```
-
-## Spectral Configuration
-
-| Parameter | Configuration |
-|---|---|
-| Spectral measurement mode | Absorbance |
-| Investigated wavelength range | 1000–2500 nm |
-| Original spectral interval | 1 nm |
-| Original spectral variables | 1501 |
-| Spectral binning factor | 5 |
-| Binning strategy | Non-overlapping averaging |
-| Endpoint handling | Exclusion of the remaining channel at 2500 nm |
-| Final spectral variables | 300 |
-| Representative wavelength range | 1002–2497 nm |
-| Effective spectral interval | 5 nm |
-
-## Spectral Preprocessing
-
-The following spectral preprocessing configurations were investigated:
-
-- Raw spectra (Raw)
-- Standard normal variate (SNV)
-- Detrending (DT)
-- Combined SNV and detrending (SNV+DT)
-
-## Two-Dimensional Spectral Representations
-
-The one-dimensional NIR spectra were transformed into two-dimensional numerical matrices using the following approaches:
-
-### Recurrence Plot (RP)
-
-RP representations were constructed by calculating pairwise Euclidean distances between embedded spectral vectors along the wavelength-channel indices.
-
-- Embedding dimension: 3
-- Index delay: 1
-- Matrix dimensions: 298 × 298
-- Number of input channels: 1
-- Thresholding: None
-
-### Gramian Angular Summation Field (GASF)
-
-GASF representations encode spectral information through angular relationships between pairs of wavelength-channel indices.
-
-- Input spectral variables: 300
-- Matrix dimensions: 300 × 300
-- Number of input channels: 1
-
-Both representations were directly supplied to the deep-learning models as single-channel numerical matrices without pseudocolour conversion or image resizing.
-
-## Investigated Modelling Approaches
-
-### Moisture Adsorption Kinetics
-
-- Peleg's model
-
-### Exploratory Analysis
-
-- Principal component analysis (PCA)
-
-### Classification
-
-- Moisture content classification using chemometric and machine-learning approaches
-
-### One-Dimensional Regression
-
-- Partial least squares regression (PLSR)
-- Support vector regression (SVR)
-- Multilayer perceptron (MLP)
-- One-dimensional convolutional neural network (1D-CNN)
-
-### Two-Dimensional Regression
-
-- Two-dimensional convolutional neural network (2D-CNN)
-- AlexNet
-- ResNet50
-
-### Model Interpretability
-
-- SHapley Additive exPlanations (SHAP)
-- Identification of influential spectral variables
-- Interpretation of one-dimensional and two-dimensional model predictions
-
-## Repository Structure
-
-```text
-2D-NIR-spectrogram-modelling/
-│
-├── src/
-│
-├── 00_Kinetic_analysis.ipynb
-├── 00_Moisture_classification.ipynb
-├── 00_PCA.ipynb
-│
-├── 01_PLS_Regressors.ipynb
-├── 01_SVM_Regressors.ipynb
-├── 01_MLP_Regressors.ipynb
-├── 01_1D_CNN_Regressor.ipynb
-│
-├── 01_2DCNN_NIR_RP.ipynb
-├── 01_2DCNN_NIR_GASF.ipynb
-├── 01_AlexNet_NIR_RP.ipynb
-├── 01_AlexNet_NIR_GASF.ipynb
-├── 01_ResNet_NIR_RP.ipynb
-├── 01_ResNet_NIR_GASF.ipynb
-│
-├── 02_SHAP_1D_Analysis.ipynb
-├── 02_SHAP_1D_VisualOnly.ipynb
-├── 02_SHAP_2D_Analysis.ipynb
-│
-├── requirements.txt
-└── README.md
-```
-
 ## Notebook Descriptions
 
 ### Preliminary and Exploratory Analyses
@@ -204,20 +74,6 @@ The quantitative prediction models were evaluated using the following statistica
 - Slope and intercept
 - Bias
 - Ratio of performance to deviation (RPD)
-
-## Summary of Prediction Performance
-
-The following table summarises the highest observed prediction performance for each spectral representation in the revised analysis.
-
-| Spectral representation | Model | Preprocessing | R²p | RMSEP (% w.b.) | RPD |
-|---|---|---|---:|---:|---:|
-| One-dimensional | PLS | SNV | **0.910** | **0.714** | **3.335** |
-| RP | AlexNet | Raw | 0.898 | 0.762 | 3.127 |
-| GASF | AlexNet | Raw | 0.899 | 0.756 | 3.150 |
-
-Although two-dimensional spectral representations provided competitive prediction performance, conventional PLS combined with SNV preprocessing achieved the highest observed predictive performance among the investigated configurations.
-
-These results suggest that increasing modelling complexity does not necessarily translate into improved predictive accuracy.
 
 ## Computational Environment
 
@@ -303,39 +159,6 @@ jupyter notebook
 
 Alternatively, the notebooks can be opened directly using Visual Studio Code with the Python and Jupyter extensions installed.
 
-## Usage
-
-The notebooks are organised according to the major computational stages of the study.
-
-1. Perform moisture adsorption kinetic analysis and exploratory spectral analysis using the notebooks beginning with `00_`.
-2. Perform conventional chemometric, machine-learning, and deep-learning regression analyses using the notebooks beginning with `01_`.
-3. Perform model interpretation and visualisation using the notebooks beginning with `02_`.
-
-Before executing the notebooks, users should verify that the required datasets, file paths, and any model weights referenced by the notebooks are available in their local environment.
-
-## Reproducibility
-
-The repository provides the computational implementations associated with the study, including spectral preprocessing, spectral transformations, model construction, training procedures, performance evaluation, and model interpretation.
-
-Minor numerical differences may occur when reproducing the analyses due to differences in hardware configurations, software versions, random initialisation, and non-deterministic deep-learning operations.
-
-Independent experimental batches are recommended for further assessment of model reproducibility, robustness, and generalisation capability.
-
-## Data Availability
-
-Please refer to the Data Availability Statement in the associated manuscript for information regarding access to the experimental datasets.
-
-## Associated Publication
-
-The bibliographic information and DOI of the associated research article will be provided following publication.
-
-## Citation
-
-If you use or adapt the computational implementations provided in this repository, please cite the associated research article once published.
-
-Repository URL:
-
-https://github.com/bioresource/2D-NIR-spectrogram-modelling
 
 ## Contact and Support
 
@@ -343,4 +166,4 @@ For questions regarding the computational procedures, model implementations, or 
 
 ## Acknowledgements
 
-The authors acknowledge the contributions of all collaborators involved in the experimental investigation, data acquisition, computational analyses, and preparation of the associated research manuscript.
+This research is funded by the Indonesian Endowment Fund for Education (LPDP) on behalf of the Indonesian Ministry of Higher Education, Science and Technology and managed under the EQUITY Program (Contract Number: 4301/B3/DT.03.08/2025 and 10107/UN1.P/Dit.Keu/HK.08.00/2025)
